@@ -61,3 +61,41 @@ class Task(models.Model):
     class Meta:
         db_table = 'dj_tasks'
 
+class WaterOrder(models.Model):
+    DELIVERY_MONTHS_CHOICES = [
+        ('1', 'Один місяць'),
+        ('3', 'Три місяці'),
+        ('6', 'Шість місяців'),
+        ('12', 'Дванадцять місяців'),
+    ]
+
+    BOTTLE_VOLUME_CHOICES = [
+        ('5', '5 літрів'),
+        ('10', '10 літрів'),
+        ('15', '15 літрів'),
+    ]
+
+    first_name = models.CharField(max_length=100, verbose_name="Ім'я")
+    last_name = models.CharField(max_length=100, verbose_name="Прізвище")
+    email = models.EmailField(verbose_name="Email")
+    phone = models.CharField(max_length=20, verbose_name="Контактний телефон")
+    address = models.TextField(verbose_name="Адреса")
+    delivery_months = models.CharField(
+        max_length=2,
+        choices=DELIVERY_MONTHS_CHOICES,
+        verbose_name="Кількість місяців доставки"
+    )
+    bottle_volume = models.CharField(
+        max_length=2,
+        choices=BOTTLE_VOLUME_CHOICES,
+        verbose_name="Об'єм балона води"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'water_orders'
+        verbose_name = 'Замовлення води'
+        verbose_name_plural = 'Замовлення води'
+
+    def __str__(self):
+        return f"{self.first_name} {self.last_name} - {self.bottle_volume} л"

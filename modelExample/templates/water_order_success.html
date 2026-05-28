@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Замовлення створено</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: white;
+            background: #1565c0;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Замовлення прийнято!</h1>
+    <p>Дані успішно збережено.</p>
+    <a href="{% url 'water_order_create' %}">Створити нове замовлення</a>
+    <a href="{% url 'water_order_list' %}">Список замовлень</a>
+</div>
+</body>
+</html>

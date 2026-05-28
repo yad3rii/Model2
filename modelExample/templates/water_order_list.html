@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список замовлень води</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #1565c0;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: white;
+            background: #1565c0;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="{% url 'water_order_create' %}">Додати замовлення</a>
+
+    <h1>Список замовлень води</h1>
+
+    <table>
+        <tr>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th>Телефон</th>
+            <th>Адреса</th>
+            <th>Місяці</th>
+            <th>Об'єм</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.first_name }}</td>
+            <td>{{ order.last_name }}</td>
+            <td>{{ order.email }}</td>
+            <td>{{ order.phone }}</td>
+            <td>{{ order.address }}</td>
+            <td>{{ order.get_delivery_months_display }}</td>
+            <td>{{ order.get_bottle_volume_display }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">Замовлень поки немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>
