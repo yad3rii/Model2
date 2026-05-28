@@ -1,12 +1,15 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.views import View
-from .models import Product, Project
 from django.db.models import F
 from django.http import HttpResponse, JsonResponse
 from django.core.exceptions import ObjectDoesNotExist
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
+
 import json
+
+from .models import Product, Project, WaterOrder
+from .forms import WaterOrderForm
 def seed(request):
     Product.objects.create(
         name="Product 1", 
@@ -143,3 +146,54 @@ class ProjectDetailView(View):
         except ObjectDoesNotExist:
             return JsonResponse({'error': 'Project not found'}, status=404)
     
+
+    from .forms import WaterOrderForm
+from .models import WaterOrder
+
+
+def water_order_create(request):
+    if request.method == 'POST':
+        form = WaterOrderForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return render(request, 'modelExample/water_order_success.html')
+    else:
+        form = WaterOrderForm()
+
+    return render(request, 'modelExample/water_order.html', {'form': form})
+
+
+def water_order_list(request):
+    orders = WaterOrder.objects.all().order_by('-created_at')
+    return render(request, 'modelExample/water_order_list.html', {'orders': orders})
+
+def product_delete(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+
+    if request.method == 'POST':
+        product.delete()
+        return redirect('product_list')
+
+    return render(request, 'modelExample/confirm_delete.html', {
+        'object': product,
+        'title': 'Видалення товару',
+        'cancel_url': 'product_list'
+    })
+
+
+def water_order_delete(request, pk):
+    order = get_object_or_404(WaterOrder, pk=pk)
+
+    if request.method == 'POST':
+        order.delete()
+        return redirect('water_order_list')
+
+    return render(request, 'modelExample/confirm_delete.html', {
+        'object': order,
+        'title': 'Видалення замовлення води',
+        'cancel_url': 'water_order_list'
+    })
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, 'modelExample/product_list.html', {'products': products})

@@ -67,6 +67,7 @@
             <th>Адреса</th>
             <th>Місяці</th>
             <th>Об'єм</th>
+            <th>Дії</th>
         </tr>
 
         {% for order in orders %}
@@ -78,6 +79,9 @@
             <td>{{ order.address }}</td>
             <td>{{ order.get_delivery_months_display }}</td>
             <td>{{ order.get_bottle_volume_display }}</td>
+            <td>
+                <a href="{% url 'water_order_delete' order.id %}">Видалити</a>
+            </td>
         </tr>
         {% empty %}
         <tr>
