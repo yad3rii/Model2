@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Книги</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+
+    <p>
+        <a href="{% url 'book_list' %}">Усі книги</a> |
+        <a href="{% url 'book_list' %}?mode=available">Книги у наявності</a> |
+        <a href="{% url 'reader_list' %}">Читачі</a> |
+        <a href="{% url 'reader_books' %}">Книги читачів</a>
+    </p>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Назва</th>
+            <th>Автор</th>
+            <th>Рік</th>
+            <th>Стиль</th>
+            <th>Видавництво</th>
+            <th>Наявність</th>
+            <th>У читача</th>
+        </tr>
+
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.publication_year }}</td>
+            <td>{{ book.style }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>
+                {% if book.is_available %}
+                    Є в бібліотеці
+                {% else %}
+                    У читача
+                {% endif %}
+            </td>
+            <td>
+                {% if book.reader %}
+                    {{ book.reader.first_name }} {{ book.reader.last_name }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">Книг поки немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

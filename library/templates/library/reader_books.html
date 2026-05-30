@@ -1,0 +1,15 @@
+<h1>Книги, які взяли читачі</h1>
+
+<a href="{% url 'book_list' %}">Назад</a>
+
+{% for reader in readers %}
+    <h2>{{ reader.first_name }} {{ reader.last_name }}</h2>
+
+    <ul>
+        {% for book in reader.books.all %}
+            <li>{{ book.title }} — {{ book.author }}</li>
+        {% empty %}
+            <li>Книг немає</li>
+        {% endfor %}
+    </ul>
+{% endfor %}

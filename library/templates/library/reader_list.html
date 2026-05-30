@@ -1,0 +1,23 @@
+<h1>Список читачів</h1>
+
+<a href="{% url 'book_list' %}">Назад</a>
+
+<table border="1">
+    <tr>
+        <th>Ім'я</th>
+        <th>Прізвище</th>
+        <th>Телефон</th>
+        <th>Email</th>
+        <th>Дата запису</th>
+    </tr>
+
+    {% for reader in readers %}
+    <tr>
+        <td>{{ reader.first_name }}</td>
+        <td>{{ reader.last_name }}</td>
+        <td>{{ reader.phone }}</td>
+        <td>{{ reader.email }}</td>
+        <td>{{ reader.registration_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
